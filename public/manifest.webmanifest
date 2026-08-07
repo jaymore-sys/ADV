@@ -1,0 +1,18 @@
+{
+  "name": "AVD Smart Aroma",
+  "short_name": "AVD Aroma",
+  "description": "Control and monitor Valencia smart aroma diffusers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4f1",
+  "theme_color": "#3f2728",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
