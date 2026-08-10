@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  CalendarClock, ChevronRight, CircleUserRound, Clock3, Droplets, Gauge, LayoutGrid,
+  CalendarClock, ChevronRight, CircleUserRound, Clock3, Droplets, ExternalLink, Gauge, LayoutGrid,
   LockKeyhole, LockKeyholeOpen, LogOut, Mail, Pencil, Plus, Power, RefreshCw,
   ScanLine, Settings2, Sparkles, Trash2, UserRound, Wifi, WifiOff,
 } from "lucide-react";
@@ -447,7 +447,7 @@ export function AromaDashboard({ user, onExit }: { user: User | null; onExit: ()
 
         {view === "devices" && <>
           <section className="stats-grid" aria-label="Device summary"><StatCard icon={Gauge} value={String(liveDevices.length)} label="Total devices" /><StatCard icon={Wifi} value={String(onlineCount)} label="Online now" /><StatCard icon={Droplets} value={String(lowOilCount)} label="Low oil" /></section>
-          <section className="wifi-onboarding-card"><div className="wifi-onboarding-icon"><ScanLine size={23} /></div><div><span className="step-label">MAC registration</span><h2>Add an existing diffuser using its MAC ID</h2><p>For a diffuser that is already connected to MQTT, enter its Wi-Fi MAC ID to add it to your account.</p></div><button className="primary-button" onClick={() => { setSetupError(""); setShowDeviceSetup(true); }}>Add by MAC ID <ChevronRight size={17} /></button></section>
+          <section className="wifi-onboarding-card"><div className="wifi-onboarding-icon"><ScanLine size={23} /></div><div><span className="step-label">iPhone & new device setup</span><h2>Connect the diffuser, then add its MAC ID</h2><p>Join the Valencia-Aroma hotspot first. While connected, open the ESP setup page and save your 2.4 GHz router Wi-Fi.</p></div><div className="wifi-onboarding-actions"><a className="secondary-button" href="http://192.168.4.1" target="_blank" rel="noreferrer">Open ESP Wi-Fi Setup <ExternalLink size={16} /></a><button className="primary-button" onClick={() => { setSetupError(""); setShowDeviceSetup(true); }}>Add by MAC ID <ChevronRight size={17} /></button></div></section>
           <div className="section-heading"><h2>Your diffusers</h2><button className="secondary-button" onClick={() => setShowDeviceSetup(true)}><Plus size={17} /> Add device</button></div>
           <section className="devices-grid">
             {liveDevices.length === 0 && <article className="empty-state"><Wifi size={32} /><h3>No diffusers added yet</h3><p>Enter the Wi-Fi MAC ID of a diffuser that is already online.</p><button className="primary-button" onClick={() => setShowDeviceSetup(true)}><Plus size={17} /> Add your first diffuser</button></article>}
