@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, ExternalLink, Wifi, X } from "lucide-react";
 import { normalizeMac } from "@/lib/device-api";
 
 export type NewDeviceDetails = {
@@ -41,6 +41,14 @@ export function DeviceSetupModal({
             <p>Enter the MAC ID of a diffuser that is already online and connected to MQTT.</p>
           </div>
           <button className="icon-button" onClick={onClose} aria-label="Close setup"><X size={18} /></button>
+        </div>
+
+        <div className="esp-setup-callout">
+          <div>
+            <span><Wifi size={18} /></span>
+            <div><strong>Connect the diffuser to Wi-Fi first</strong><p>On iPhone, join the <code>Valencia-Aroma-XXXX</code> network, choose “Use Without Internet”, return here, then open the ESP setup page.</p></div>
+          </div>
+          <a className="secondary-button full-width" href="http://192.168.4.1" target="_blank" rel="noreferrer">Open ESP Wi-Fi Setup <ExternalLink size={16} /></a>
         </div>
 
         <div className="modal-form">
