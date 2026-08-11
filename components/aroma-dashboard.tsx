@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
-  CalendarClock, ChevronRight, CircleUserRound, Clock3, Droplets, ExternalLink, Gauge, LayoutGrid,
+  Bluetooth, CalendarClock, ChevronRight, CircleUserRound, Clock3, Droplets, ExternalLink, Gauge, LayoutGrid,
   LockKeyhole, LockKeyholeOpen, LogOut, Mail, Pencil, Plus, Power, RefreshCw,
   ScanLine, Settings2, Sparkles, Trash2, UserRound, Wifi, WifiOff,
 } from "lucide-react";
@@ -15,6 +15,7 @@ import { auth, db } from "@/lib/firebase";
 import { formatRuntime, requestDevice } from "@/lib/device-api";
 import type { AromaDevice, Atomizer, ScheduleEvent, ViewName } from "@/lib/types";
 import { DeviceSetupModal, type NewDeviceDetails } from "@/components/device-setup-modal";
+import { BluetoothWifiModal } from "@/components/bluetooth-wifi-modal";
 import { ScheduleEditor, type ScheduleDraft } from "@/components/schedule-editor";
 
 const previewDevices: AromaDevice[] = [
@@ -75,6 +76,7 @@ export function AromaDashboard({ user, onExit }: { user: User | null; onExit: ()
   const [events, setEvents] = useState<ScheduleEvent[]>(user ? [] : previewEvents);
   const [selectedAtomizerId, setSelectedAtomizerId] = useState(1);
   const [showDeviceSetup, setShowDeviceSetup] = useState(false);
+  const [showBluetoothSetup, setShowBluetoothSetup] = useState(false);
   const [editingEvent, setEditingEvent] = useState<ScheduleEvent | null | undefined>(undefined);
   const [deviceBusy, setDeviceBusy] = useState(false);
   const [manualBusy, setManualBusy] = useState<number | null>(null);
@@ -447,7 +449,7 @@ export function AromaDashboard({ user, onExit }: { user: User | null; onExit: ()
 
         {view === "devices" && <>
           <section className="stats-grid" aria-label="Device summary"><StatCard icon={Gauge} value={String(liveDevices.length)} label="Total devices" /><StatCard icon={Wifi} value={String(onlineCount)} label="Online now" /><StatCard icon={Droplets} value={String(lowOilCount)} label="Low oil" /></section>
-          <section className="wifi-onboarding-card"><div className="wifi-onboarding-icon"><ScanLine size={23} /></div><div><span className="step-label">iPhone & new device setup</span><h2>Connect the diffuser, then add its MAC ID</h2><p>Join the Valencia-Aroma hotspot first. While connected, open the ESP setup page and save your 2.4 GHz router Wi-Fi.</p></div><div className="wifi-onboarding-actions"><a className="secondary-button" href="http://192.168.4.1" target="_blank" rel="noreferrer">Open ESP Wi-Fi Setup <ExternalLink size={16} /></a><button className="primary-button" onClick={() => { setSetupError(""); setShowDeviceSetup(true); }}>Add by MAC ID <ChevronRight size={17} /></button></div></section>
+          <section className="wifi-onboarding-card"><div className="wifi-onboarding-icon"><ScanLine size={23} /></div><div><span className="step-label">New device setup</span><h2>Connect the diffuser, then add its MAC ID</h2><p>On Android Chrome, send the 2.4 GHz Wi-Fi details through Bluetooth while your phone stays online. On iPhone, use the ESP Wi-Fi setup page.</p></div><div className="wifi-onboarding-actions"><button className="secondary-button" onClick={() => setShowBluetoothSetup(true)}><Bluetooth size={16} /> Set up with Bluetooth</button><a className="secondary-button" href="http://192.168.4.1" target="_blank" rel="noreferrer">iPhone: ESP Wi-Fi Setup <ExternalLink size={16} /></a><button className="primary-button" onClick={() => { setSetupError(""); setShowDeviceSetup(true); }}>Add by MAC ID <ChevronRight size={17} /></button></div></section>
           <div className="section-heading"><h2>Your diffusers</h2><button className="secondary-button" onClick={() => setShowDeviceSetup(true)}><Plus size={17} /> Add device</button></div>
           <section className="devices-grid">
             {liveDevices.length === 0 && <article className="empty-state"><Wifi size={32} /><h3>No diffusers added yet</h3><p>Enter the Wi-Fi MAC ID of a diffuser that is already online.</p><button className="primary-button" onClick={() => setShowDeviceSetup(true)}><Plus size={17} /> Add your first diffuser</button></article>}
@@ -493,7 +495,8 @@ export function AromaDashboard({ user, onExit }: { user: User | null; onExit: ()
 
       <nav className="mobile-nav safe-bottom" aria-label="Mobile navigation">{navigation.map(({ view: itemView, label, icon: Icon }) => <button key={itemView} className={view === itemView ? "active" : ""} onClick={() => setView(itemView)}><Icon size={19} /><span>{label}</span></button>)}</nav>
 
-      {showDeviceSetup && <DeviceSetupModal busy={deviceBusy} error={setupError} onClose={() => setShowDeviceSetup(false)} onComplete={addDevice} />}
+      {showDeviceSetup && <DeviceSetupModal busy={deviceBusy} error={setupError} onClose={() => setShowDeviceSetup(false)} onOpenBluetooth={() => { setShowDeviceSetup(false); setShowBluetoothSetup(true); }} onComplete={addDevice} />}
+      {showBluetoothSetup && <BluetoothWifiModal onClose={() => setShowBluetoothSetup(false)} />}
       {editingEvent !== undefined && <ScheduleEditor atomizerId={selectedAtomizerId} busy={scheduleBusy} event={editingEvent || undefined} onClose={() => setEditingEvent(undefined)} onSave={saveEvent} />}
     </main>
   );

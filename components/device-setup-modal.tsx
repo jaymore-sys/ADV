@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, ExternalLink, Wifi, X } from "lucide-react";
+import { Bluetooth, CheckCircle2, ExternalLink, Wifi, X } from "lucide-react";
 import { normalizeMac } from "@/lib/device-api";
 
 export type NewDeviceDetails = {
@@ -15,11 +15,13 @@ export function DeviceSetupModal({
   error,
   onClose,
   onComplete,
+  onOpenBluetooth,
 }: {
   busy: boolean;
   error: string;
   onClose: () => void;
   onComplete: (device: NewDeviceDetails) => Promise<void>;
+  onOpenBluetooth: () => void;
 }) {
   const [name, setName] = useState("");
   const [mac, setMac] = useState("");
@@ -46,9 +48,12 @@ export function DeviceSetupModal({
         <div className="esp-setup-callout">
           <div>
             <span><Wifi size={18} /></span>
-            <div><strong>Connect the diffuser to Wi-Fi first</strong><p>On iPhone, join the <code>Valencia-Aroma-XXXX</code> network, choose “Use Without Internet”, return here, then open the ESP setup page.</p></div>
+            <div><strong>Connect the diffuser to Wi-Fi first</strong><p>Use Bluetooth on Android Chrome, or use the ESP setup page on iPhone.</p></div>
           </div>
-          <a className="secondary-button full-width" href="http://192.168.4.1" target="_blank" rel="noreferrer">Open ESP Wi-Fi Setup <ExternalLink size={16} /></a>
+          <div className="esp-setup-buttons">
+            <button className="primary-button full-width" type="button" onClick={onOpenBluetooth}><Bluetooth size={16} /> Set up with Bluetooth</button>
+            <a className="secondary-button full-width" href="http://192.168.4.1" target="_blank" rel="noreferrer">iPhone: Open ESP Wi-Fi Setup <ExternalLink size={16} /></a>
+          </div>
         </div>
 
         <div className="modal-form">
