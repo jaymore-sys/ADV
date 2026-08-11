@@ -45,6 +45,18 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+.wifi-onboarding-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.wifi-onboarding-actions a,
+.esp-setup-callout a {
+  text-decoration: none;
+}
+
 .safe-top {
   padding-top: max(16px, env(safe-area-inset-top));
 }
@@ -1051,6 +1063,45 @@ button {
   text-align: center;
 }
 
+.esp-setup-callout {
+  padding: 15px;
+  margin-bottom: 18px;
+  border: 1px solid #e1d3ce;
+  border-radius: 17px;
+  background: #fff9f6;
+}
+
+.esp-setup-callout > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-bottom: 13px;
+}
+
+.esp-setup-callout > div > span {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--rose-100);
+  color: var(--brown-900);
+}
+
+.esp-setup-callout strong,
+.esp-setup-callout p {
+  display: block;
+  margin: 0;
+}
+
+.esp-setup-callout p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .full-width {
   width: 100%;
 }
@@ -1258,6 +1309,10 @@ button {
     background: rgba(47, 28, 29, 0.94);
     box-shadow: 0 18px 40px rgba(34, 21, 21, 0.32);
     backdrop-filter: blur(18px);
+  }
+
+  .wifi-onboarding-actions {
+    grid-column: 1 / -1;
   }
 
   .mobile-nav button {
